@@ -1,0 +1,27 @@
+@mixin container {
+ width:min(100%, 1200px);
+    margin-inline: auto;
+   padding-inline: 15px;
+}
+@mixin btn($bg-color, $text-color) {
+    background-color: $bg-color;
+    color: $text-color;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    &:hover {
+        background-color: darken($bg-color, 10%);
+    }
+}
+
+@mixin respond-md {
+    @media (min-width: 768px) {
+        @content;
+    }
+}

@@ -1,0 +1,175 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.main-nav {
+  display: flex;
+  gap: 15px;
+
+  .nav-link {
+    text-decoration: none;
+    color: $primary-color;
+    font-weight: bold;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: color .15s ease, background-color .15s ease;
+    &:hover {
+      color: darken($primary-color, 10%);
+      background-color: lighten($bg-color, 10%); // näkyvä lighten-esimerkki
+    }
+
+    &:focus-visible {
+      outline: 2px solid lighten($primary-color, 16%);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+    &.is-active {
+      border-bottom: 2px solid $primary-color;
+    }
+  }
+}
+
+
+html {
+    font-family: $font-family;
+    font-size: $font-size;
+    background-color: $bg-color;
+    color: $primary-color;
+}
+
+.container {
+    @include container;
+}
+
+
+.btn {
+ 
+  @include btn($primary-color, #fff);
+
+  &-primary {
+    @include btn($primary-color, #fff);
+    &:hover { background-color: darken($primary-color, 10%); }
+  }
+
+  &-secondary {
+    @include btn($secondary-color, #fff);
+    &:hover { background-color: darken($secondary-color, 10%); }
+  }
+
+  &:focus-visible {
+    outline: 2px solid lighten($primary-color, 12%);
+    outline-offset: 2px;
+  }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    @include respond-md {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+    }
+}
+
+.card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    
+    h3 {
+        margin-top: 0;
+        color: $secondary-color;
+    }
+
+    p {
+        line-height: 1.6;
+    }
+
+    .link {
+        color: $primary-color;
+        text-decoration: none;
+        &:hover {
+            text-decoration: underline;
+     }
+ }
+}
+
+.sidebar {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 15px;
+
+  h4 {
+    margin-top: 0;
+    color: $secondary-color;
+  }
+
+  .hours {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      margin-bottom: 10px;
+
+      a {
+        color: $primary-color;
+        text-decoration: none;
+        &:hover { text-decoration: underline; }
+      }
+    }
+  }
+}
+
+.hero h2 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: $primary-color;
+
+    @include respond-md {
+        font-size: 3em;
+    }
+}
+
+.hero { 
+padding: 15px 0px;
+@include respond-md {
+    padding: 48px 0px;
+    }
+}
+
+.site-header {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+
+    .logo{
+        margin: 0;
+        span {
+            color: $primary-color;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+    }
+}
+
+.site-footer {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid #ddd;
+    margin-top: 40px;
+    color: $secondary-color;
+    font-size: 0.9em;
+
+    .social a {
+        margin: 0 10px;
+        color: $primary-color;
+        text-decoration: none;
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
